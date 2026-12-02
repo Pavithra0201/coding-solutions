@@ -10,6 +10,8 @@ The majority element is the element that appears more than `⌊n / 2⌋` times. 
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -42,31 +44,25 @@ Output: 2
 ## Solution
 
 **Language:** C++  
-**Runtime:** 5 ms (beats 17.67%)  
-**Memory:** 42.3 MB (beats 13.34%)  
-**Submitted:** 2026-11-01T14:26:45.032Z  
+**Runtime:** 5 ms (beats 20.08%)  
+**Memory:** 42.3 MB (beats 15.83%)  
+**Submitted:** 2026-12-02T16:29:27.182Z  
 
 ```cpp
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
+        unordered_map<int,int>map;
         int n=nums.size();
 
-        unordered_map<int,int> freq;
-
-        for (int num:nums)
+        for (int i=0;i<nums.size();i++)
         {
-            freq[num]++;
-        }
+            if(map[nums[i]] >= n/2)
+                return nums[i];
 
-        for (auto it:freq)
-        {
-            if (it.second > n/2)
-                return it.first;
+            map[nums[i]]++;
         }
-
-        return -1;
-        
+        return 0;
     }
 };
 ```
