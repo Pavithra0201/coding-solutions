@@ -50,30 +50,26 @@ Output: [1,1]
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 9.1 MB (beats 19.97%)  
-**Submitted:** 2026-11-13T15:10:43.469Z  
+**Memory:** 8.9 MB (beats 68.33%)  
+**Submitted:** 2026-12-02T16:49:14.483Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> getRow(int rowIndex) {
-        vector<vector<int>>nums;
+        vector<vector<int>>ans;
 
         for (int i=0;i<=rowIndex;i++)
         {
-            vector<int> s(i+1,1);
-
+            vector<int> row(i+1,1);
             for (int j=1;j<i;j++)
             {
-                s[j]=nums[i-1][j-1]+nums[i-1][j];
+                row[j]=ans[i-1][j-1]+ans[i-1][j];
             }
-
-            nums.push_back(s);
-
-            
+            ans.push_back(row);
         }
 
-        return nums[rowIndex];
+        return ans[rowIndex];
         
     }
 };
