@@ -14,20 +14,17 @@ public:
         if (head==NULL || head->next==NULL) return NULL;
         ListNode* slow=head;
         ListNode* fast=head;
-        ListNode* temp=head;
+        ListNode* prev=NULL;
 
         while(fast!=NULL && fast->next!=NULL)
         {
+            prev=slow;
             slow=slow->next;
             fast=fast->next->next;
         }
 
-        while(temp->next!=slow )
-        {
-            temp=temp->next;
-
-        }
-        temp->next=slow->next;
+        
+        prev->next=slow->next;
 
         return head;
         
