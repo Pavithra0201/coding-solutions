@@ -56,9 +56,9 @@ Node 0 with value 2 is the only node remaining after removing node 1.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 85.54%)  
-**Memory:** 312.1 MB (beats 32.06%)  
-**Submitted:** 2026-12-06T10:50:41.317Z  
+**Runtime:** 3 ms (beats 47.82%)  
+**Memory:** 311.9 MB (beats 53.09%)  
+**Submitted:** 2026-12-06T10:52:10.237Z  
 
 ```cpp
 /**
@@ -77,20 +77,17 @@ public:
         if (head==NULL || head->next==NULL) return NULL;
         ListNode* slow=head;
         ListNode* fast=head;
-        ListNode* temp=head;
+        ListNode* prev=NULL;
 
         while(fast!=NULL && fast->next!=NULL)
         {
+            prev=slow;
             slow=slow->next;
             fast=fast->next->next;
         }
 
-        while(temp->next!=slow )
-        {
-            temp=temp->next;
-
-        }
-        temp->next=slow->next;
+        
+        prev->next=slow->next;
 
         return head;
         
