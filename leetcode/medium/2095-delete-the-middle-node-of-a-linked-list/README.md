@@ -56,9 +56,9 @@ Node 0 with value 2 is the only node remaining after removing node 1.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.1 MB  
-**Submitted:** 2026-12-06T10:48:34.215Z  
+**Runtime:** 1 ms (beats 85.54%)  
+**Memory:** 312.1 MB (beats 32.06%)  
+**Submitted:** 2026-12-06T10:50:41.317Z  
 
 ```cpp
 /**
@@ -74,6 +74,7 @@ Node 0 with value 2 is the only node remaining after removing node 1.
 class Solution {
 public:
     ListNode* deleteMiddle(ListNode* head) {
+        if (head==NULL || head->next==NULL) return NULL;
         ListNode* slow=head;
         ListNode* fast=head;
         ListNode* temp=head;
@@ -84,7 +85,7 @@ public:
             fast=fast->next->next;
         }
 
-        while(temp->next!=slow && temp->next!=NULL )
+        while(temp->next!=slow )
         {
             temp=temp->next;
 
