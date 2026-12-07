@@ -45,8 +45,8 @@ Output: 1
 
 **Language:** C++  
 **Runtime:** 0 ms  
-**Memory:** 8.1 MB  
-**Submitted:** 2026-12-07T17:41:30.132Z  
+**Memory:** 8 MB  
+**Submitted:** 2026-12-07T17:42:31.312Z  
 
 ```cpp
 class Solution {
@@ -54,16 +54,16 @@ public:
     int maxArea(vector<int>& height) {
         int n=height.size();
         int left=0;
-        int right=n-1;
+        int right=0;
 
         int maxArea=0;
 
-        while(left<right)
+        while(right<n)
         {
             left=max(left,height[right]);
             maxArea=max(maxArea, height[left]* (right-left +1));
 
-            right--;
+            right++;
         }
         return maxArea;
     }
