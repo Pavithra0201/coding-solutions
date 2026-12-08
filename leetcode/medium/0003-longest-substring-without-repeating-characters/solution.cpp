@@ -7,7 +7,7 @@ public:
 
         for (int r=0;r<s.size();r++)
         {
-            while(st.find(s[r])!=st.end())
+            while(st.count(s[r]))
             {
                 st.erase(s[l]);
                 l++;
