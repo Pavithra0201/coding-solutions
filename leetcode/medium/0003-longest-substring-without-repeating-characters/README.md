@@ -48,9 +48,9 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** C++  
-**Runtime:** 405 ms (beats 5.01%)  
-**Memory:** 81.4 MB (beats 9.54%)  
-**Submitted:** 2026-12-08T15:29:27.807Z  
+**Runtime:** 408 ms (beats 5.01%)  
+**Memory:** 81.3 MB (beats 23.91%)  
+**Submitted:** 2026-12-08T15:32:48.561Z  
 
 ```cpp
 class Solution {
@@ -62,7 +62,7 @@ public:
 
         for (int r=0;r<s.size();r++)
         {
-            while(st.find(s[r])!=st.end())
+            while(st.count(s[r]))
             {
                 st.erase(s[l]);
                 l++;
