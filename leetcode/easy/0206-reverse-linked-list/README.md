@@ -47,8 +47,8 @@ Output: []
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.2 MB (beats 75.92%)  
-**Submitted:** 2026-12-07T15:54:46.132Z  
+**Memory:** 13.3 MB (beats 44.46%)  
+**Submitted:** 2026-12-09T05:27:28.974Z  
 
 ```cpp
 /**
@@ -66,23 +66,18 @@ public:
     ListNode* reverseList(ListNode* head) {
         ListNode* curr=head;
         ListNode* prev=NULL;
-       
+
         while(curr!=NULL)
         {
-             ListNode* next=curr->next;
-            curr->next=prev;
+            ListNode* next=curr->next;
 
+            curr->next=prev;
             prev=curr;
             curr=next;
 
-            
-        
-        
-        
         }
 
         return prev;
-
         
     }
 };
