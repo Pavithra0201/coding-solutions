@@ -8,6 +8,8 @@ Given a binary array `nums`, return  *the maximum number of consecutive* `1` *'s
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -36,29 +38,28 @@ Output: 2
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 50.2 MB (beats 65.37%)  
-**Submitted:** 2026-10-29T11:03:37.000Z  
+**Memory:** 50 MB (beats 80.03%)  
+**Submitted:** 2026-12-09T05:08:13.971Z  
 
 ```cpp
 class Solution {
 public:
     int findMaxConsecutiveOnes(vector<int>& nums) {
-        int ct=0;
-        int ans=0;
-        for (int num:nums)
+        int l=0;
+        int count=0,maxCount=-1;
+
+
+        for(int r=0;r<nums.size();r++)
         {
-            if (num==1)
-                {
-                    ct++;
-                    ans=max(ans,ct);
-                }
-            else ct=0;
-            
-            
-            
+            if(nums[r]==1) 
+                count++;
+            else
+                count=0;
+
+            maxCount=max(count,maxCount);
         }
 
-        return ans;
+        return maxCount;
         
     }
 };
