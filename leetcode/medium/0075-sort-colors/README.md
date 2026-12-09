@@ -12,6 +12,8 @@ You must solve this problem without using the library's sort function.
 
  
 
+Original
+C++
  **Example 1:** 
 
  **Input:**  nums = [2,0,2,1,1,0]
@@ -48,40 +50,22 @@ The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 11.6 MB (beats 47.71%)  
-**Submitted:** 2026-11-09T10:13:10.300Z  
+**Memory:** 11.8 MB (beats 10.46%)  
+**Submitted:** 2026-12-09T05:13:25.012Z  
 
 ```cpp
 class Solution {
 public:
     void sortColors(vector<int>& nums) {
-        int low=0;
-        int mid=0;
-        int high=nums.size()-1;
-
-        while(mid<=high)
+        int n=nums.size();
+        for(int i=0;i<n-1;i++)
         {
-            if (nums[mid] ==0)
+            for(int j=0;j<n-i-1;j++)
             {
-                swap(nums[mid],nums[low]);
-                mid++;
-                low++;
-
+                if (nums[j] > nums[j+1])
+                    swap(nums[j],nums[j+1]);
             }
-            else if (nums[mid] ==1)
-            {
-                mid++;
-            }
-
-            else
-             {swap(nums[high],nums[mid]);
-             high--;
-             }
         }
-
-        
-
-        
         
     }
 };
