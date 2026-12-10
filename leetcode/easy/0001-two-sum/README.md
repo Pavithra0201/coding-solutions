@@ -12,30 +12,37 @@ You can return the answer in any order.
 
  
 
+Original
+C++
  **Example 1:** 
 
-```
-Input: nums = [2,7,11,15], target = 9
-Output: [0,1]
-Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+ **Input:**  `nums = [2,7,11,15], target = 9`
 
-```
+ **Output:**  `[0,1]`
+
+ **Explanation:** 
+
+The sum of `nums[0]` and `nums[1]` is `2 + 7 = 9`, which equals the target. Therefore, the indices `[0, 1]` are returned.
 
  **Example 2:** 
 
-```
-Input: nums = [3,2,4], target = 6
-Output: [1,2]
+ **Input:**  `nums = [3,2,4], target = 6`
 
-```
+ **Output:**  `[1,2]`
+
+ **Explanation:** 
+
+The sum of `nums[1]` and `nums[2]` is `2 + 4 = 6`, which equals the target. Therefore, the indices `[1, 2]` are returned.
 
  **Example 3:** 
 
-```
-Input: nums = [3,3], target = 6
-Output: [0,1]
+ **Input:**  `nums = [3,3], target = 6`
 
-```
+ **Output:**  `[0,1]`
+
+ **Explanation:** 
+
+The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Therefore, the indices `[0, 1]` are returned.
 
  
 
@@ -53,26 +60,27 @@ Output: [0,1]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 73.35%)  
-**Memory:** 14.8 MB (beats 44.77%)  
-**Submitted:** 2026-10-19T05:32:52.125Z  
+**Runtime:** 1 ms (beats 97.20%)  
+**Memory:** 14.9 MB (beats 40.36%)  
+**Submitted:** 2026-12-10T19:11:59.257Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int,int> hash;
+        unordered_map<int,int> map;
 
-        for(int i=0;i<nums.size();i++)
+        for (int i=0;i<nums.size();i++)
         {
-            int comp= target-nums[i];
+            int comp=target-nums[i];
 
-            if (hash.count(comp))
-                return {hash[comp],i};
-            hash[nums[i]]=i;
+            if (map.count(comp))
+                return{map[comp],i};
+
+            map[nums[i]]=i;
         }
-        return {};
-        
+
+        return {-1,-1};
         
     }
 };
