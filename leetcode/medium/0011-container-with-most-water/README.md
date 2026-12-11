@@ -44,33 +44,33 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 40.23%)  
-**Memory:** 62.9 MB (beats 17.37%)  
-**Submitted:** 2026-12-07T18:19:17.401Z  
+**Runtime:** 2 ms (beats 40.49%)  
+**Memory:** 62.7 MB (beats 93.45%)  
+**Submitted:** 2026-12-11T15:17:28.895Z  
 
 ```cpp
 class Solution {
 public:
     int maxArea(vector<int>& height) {
-        int n=height.size();
-        int l=0;
-        int r=n-1;
+        
+        int left=0;
+        int right=height.size()-1;
 
         int maxArea=0;
 
-        while(l < r)
+        while(left< right)
         {
-            int width=r-l;
+            int h=min(height[left],height[right]);
+            int breadth=right-left;
 
-            int len=min(height[l],height[r]);
+            maxArea=max(maxArea,h*breadth);
 
-            maxArea=max(maxArea,len* width);
-
-            if (height[r] > height[l]) l++;
+            if(height[left] < height[right]) 
+                left++;
             else
-                r--;
+                right--;
 
-
+            
         }
         return maxArea;
     }
