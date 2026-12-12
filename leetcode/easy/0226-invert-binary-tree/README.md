@@ -43,8 +43,8 @@ Output: []
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.2 MB (beats 92.16%)  
-**Submitted:** 2026-12-10T19:36:14.974Z  
+**Memory:** 12.3 MB (beats 92.09%)  
+**Submitted:** 2026-12-12T13:54:08.814Z  
 
 ```cpp
 /**
@@ -62,14 +62,13 @@ class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
         if(root==NULL) return NULL;
-        TreeNode* left=invertTree(root->left);
-        TreeNode* right= invertTree(root->right);
 
-        root->left=right;
-        root->right=left;
+        TreeNode* left=invertTree(root->left);
+        TreeNode* right=invertTree(root->right);
+
+        swap(root->left,root->right);
 
         return root;
-
         
     }
 };
