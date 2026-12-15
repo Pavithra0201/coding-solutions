@@ -43,9 +43,9 @@ Output: []
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.2 MB  
-**Submitted:** 2026-12-15T16:39:45.142Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 20.1 MB (beats 54.20%)  
+**Submitted:** 2026-12-15T16:39:51.383Z  
 
 ```cpp
 /**
@@ -75,7 +75,7 @@ public:
                 temp=temp->next;
             
         }
-        return head->val==val? NULL:head;
+        return head->val==val? head->next:head;
         
     }
 };
