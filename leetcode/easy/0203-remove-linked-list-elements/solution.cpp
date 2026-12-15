@@ -25,7 +25,7 @@ public:
                 temp=temp->next;
             
         }
-        return head->val==val? NULL:head;
+        return head->val==val? head->next:head;
         
     }
 };
