@@ -4,12 +4,12 @@
 
 ## Problem
 
-You are given an integer array `nums` sorted in  **non-decreasing order**. Let `k` be the number of distinct elements in `nums`.
+You are given an integer array `nums` sorted in **non-decreasing order**. Let `k` be the number of distinct elements in `nums`.
 
 Your task is to:
 
-- Modify nums in-place so that its first k elements contain each distinct value exactly once, in sorted order.
-- Return k.
+- Modify `nums` **in-place** so that its first `k` elements contain each distinct value exactly once, in sorted order.
+- Return `k`.
 
 Only the first `k` elements of `nums` are checked. The remaining elements can have any value, and you do not need to change the length of the array.
 
@@ -30,7 +30,7 @@ for (int i = 0; i < k; i++) {
 
 ```
 
-If all assertions pass, then your solution will be  **accepted**.
+If all assertions pass, then your solution will be **accepted**.
 
  
 
@@ -60,32 +60,35 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
  **Constraints:** 
 
-- 1 <= nums.length <= 3 * 104
-- -100 <= nums[i] <= 100
-- nums is sorted in non-decreasing order.
+- `1 <= nums.length <= 3 * 104`
+- `-100 <= nums[i] <= 100`
+- `nums` is sorted in **non-decreasing** order.
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 22.4 MB (beats 95.24%)  
-**Submitted:** 2026-12-02T16:08:45.171Z  
+**Memory:** 22.6 MB (beats 42.98%)  
+**Submitted:** 2026-12-15T15:56:10.617Z  
 
 ```cpp
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
 
-        int j=1;
+       int j=1;
 
         for (int i=1;i<nums.size();i++)
         {
-            if(nums[i-1]!=nums[i])
-                nums[j++]=nums[i];
+            
+            if (nums[i]!=nums[i-1])
+             {   nums[j]=nums[i];
+                j++;
+             
+             }
         }
 
         return j;
-    
         
     }
 };
