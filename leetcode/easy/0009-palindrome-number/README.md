@@ -1,4 +1,4 @@
-# Q3. Palindrome Number
+# Palindrome Number
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Easy-green)
 
@@ -50,9 +50,9 @@ Explanation: Reads 01 from right to left. Therefore it is not a palindrome.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 11 ms (beats 18.32%)  
-**Memory:** 8.5 MB (beats 80.05%)  
-**Submitted:** 2026-12-17T16:16:31.914Z  
+**Runtime:** 10 ms (beats 25.43%)  
+**Memory:** 8.7 MB (beats 34.41%)  
+**Submitted:** 2026-12-24T10:51:31.018Z  
 
 ```cpp
 class Solution {
